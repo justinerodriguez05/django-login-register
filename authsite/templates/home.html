@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <h1 class="title">Hi, {{ user.username }}</h1>
+
+  {% for message in messages %}
+    <p class="notice">{{ message }}</p>
+  {% endfor %}
+
+  <p class="notice">You are logged in.</p>
+
+  <form method="post" action="{% url 'logout' %}" class="form">
+    {% csrf_token %}
+    <button type="submit" class="btn">Log out</button>
+  </form>
+{% endblock %}
